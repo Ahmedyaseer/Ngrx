@@ -44,5 +44,9 @@ export class CoursesHttpService {
         return this.http.put('/api/course/' + courseId, changes);
     }
 
+    deleteCourse(courseId: string | number) {
+        return this.http.delete('/api/course/' + courseId);
+    }
+
 
 }

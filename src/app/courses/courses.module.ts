@@ -21,14 +21,8 @@ import {MatCardModule} from '@angular/material/card';
 import { MatButtonModule} from '@angular/material/button';
 import {MatIconModule} from '@angular/material/icon';
 import {RouterModule, Routes} from '@angular/router';
-import {EntityDataService, EntityDefinitionService, EntityMetadataMap} from '@ngrx/data';
-import {compareCourses, Course} from './model/course';
-
-import {compareLessons, Lesson} from './model/lesson';
-import {CourseEntityService} from './services/course-entity.service';
+import {CoursesService} from './services/courses.service';
 import {CoursesResolver} from './services/courses.resolver';
-import {CoursesDataService} from './services/courses-data.service';
-import {LessonEntityService} from './services/lesson-entity.service';
 
 
 export const coursesRoutes: Routes = [
@@ -47,18 +41,6 @@ export const coursesRoutes: Routes = [
         }
     }
 ];
-
-const entityMetadata: EntityMetadataMap = {
-    Course: {
-        sortComparer: compareCourses,
-        entityDispatcherOptions: {
-            optimisticUpdate: true
-        }
-    },
-    Lesson: {
-        sortComparer: compareLessons
-    }
-};
 
 
 @NgModule({
@@ -95,24 +77,10 @@ const entityMetadata: EntityMetadataMap = {
     ],
     providers: [
         CoursesHttpService,
-        CourseEntityService,
-        LessonEntityService,
-        CoursesResolver,
-        CoursesDataService
+        CoursesService,
+        CoursesResolver
     ]
 })
 export class CoursesModule {
-
-    constructor(
-        private eds: EntityDefinitionService,
-        private entityDataService: EntityDataService,
-        private coursesDataService: CoursesDataService) {
-
-        eds.registerMetadataMap(entityMetadata);
-
-        entityDataService.registerService('Course', coursesDataService);
-
-    }
-
 
 }

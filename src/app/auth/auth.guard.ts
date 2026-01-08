@@ -1,18 +1,15 @@
 import { ActivatedRouteSnapshot, Router, RouterStateSnapshot } from '@angular/router';
 import {Injectable} from '@angular/core';
 import {Observable} from 'rxjs';
-import {AppState} from '../reducers';
-import {select, Store} from '@ngrx/store';
-import {isLoggedIn} from './auth.selectors';
-import {tap} from 'rxjs/operators';
-import {login, logout} from './auth.actions';
+import {AuthService} from './auth.service';
+import {map, tap} from 'rxjs/operators';
 
 
 @Injectable()
 export class AuthGuard  {
 
     constructor(
-        private store: Store<AppState>,
+        private authService: AuthService,
         private router: Router) {
 
     }
@@ -21,9 +18,9 @@ export class AuthGuard  {
         route: ActivatedRouteSnapshot,
         state: RouterStateSnapshot): Observable<boolean> {
 
-        return this.store
+        return this.authService.user$
             .pipe(
-                select(isLoggedIn),
+                map(user => !!user),
                 tap(loggedIn => {
                     if (!loggedIn) {
                         this.router.navigateByUrl('/login');

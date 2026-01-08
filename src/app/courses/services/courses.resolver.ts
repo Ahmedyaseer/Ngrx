@@ -1,28 +1,28 @@
 import {Injectable} from '@angular/core';
 import { ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
 import {Observable} from 'rxjs';
-import {CourseEntityService} from './course-entity.service';
-import {filter, first, map, tap} from 'rxjs/operators';
+import {CoursesService} from './courses.service';
+import {filter, first, tap} from 'rxjs/operators';
 
 
 @Injectable()
 export class CoursesResolver  {
 
-    constructor(private coursesService: CourseEntityService) {
+    constructor(private coursesService: CoursesService) {
 
     }
 
     resolve(route: ActivatedRouteSnapshot,
-            state: RouterStateSnapshot): Observable<boolean> {
+            state: RouterStateSnapshot): Observable<any> {
 
-        return this.coursesService.loaded$
+        return this.coursesService.courses$
             .pipe(
-                tap(loaded => {
-                    if (!loaded) {
-                       this.coursesService.getAll();
+                tap(courses => {
+                    if (courses.length === 0) {
+                       this.coursesService.loadAllCourses().subscribe();
                     }
                 }),
-                filter(loaded => !!loaded),
+                filter(courses => courses.length > 0),
                 first()
             );
 

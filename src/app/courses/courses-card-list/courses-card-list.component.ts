@@ -3,7 +3,7 @@ import {Course} from "../model/course";
 import { MatDialog, MatDialogConfig } from "@angular/material/dialog";
 import {EditCourseDialogComponent} from "../edit-course-dialog/edit-course-dialog.component";
 import {defaultDialogConfig} from '../shared/default-dialog-config';
-import {CourseEntityService} from '../services/course-entity.service';
+import {CoursesService} from '../services/courses.service';
 
 @Component({
     selector: 'courses-card-list',
@@ -21,7 +21,7 @@ export class CoursesCardListComponent implements OnInit {
 
     constructor(
       private dialog: MatDialog,
-      private courseService: CourseEntityService) {
+      private coursesService: CoursesService) {
     }
 
     ngOnInit() {
@@ -46,7 +46,7 @@ export class CoursesCardListComponent implements OnInit {
 
   onDeleteCourse(course:Course) {
 
-        this.courseService.delete(course)
+        this.coursesService.deleteCourse(course.id)
             .subscribe(
                 () => console.log("Delete completed"),
                 err => console.log("Deleted failed", err)
@@ -56,12 +56,3 @@ export class CoursesCardListComponent implements OnInit {
   }
 
 }
-
-
-
-
-
-
-
-
-

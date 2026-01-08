@@ -1,11 +1,8 @@
 import {Component, OnInit} from '@angular/core';
-import {select, Store} from '@ngrx/store';
 import {Observable} from 'rxjs';
-import {distinctUntilChanged, map} from 'rxjs/operators';
+import {map} from 'rxjs/operators';
 import {NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router} from '@angular/router';
-import {AppState} from './reducers';
-import {isLoggedIn, isLoggedOut} from './auth/auth.selectors';
-import {login, logout} from './auth/auth.actions';
+import {AuthService} from './auth/auth.service';
 
 @Component({
     selector: 'app-root',
@@ -22,17 +19,11 @@ export class AppComponent implements OnInit {
     isLoggedOut$: Observable<boolean>;
 
     constructor(private router: Router,
-                private store: Store<AppState>) {
+                private authService: AuthService) {
 
     }
 
     ngOnInit() {
-
-        const userProfile = localStorage.getItem("user");
-
-        if (userProfile) {
-            this.store.dispatch(login({user: JSON.parse(userProfile)}));
-        }
 
         this.router.events.subscribe(event => {
             switch (true) {
@@ -53,22 +44,20 @@ export class AppComponent implements OnInit {
             }
         });
 
-        this.isLoggedIn$ = this.store
+        this.isLoggedIn$ = this.authService.user$
             .pipe(
-                select(isLoggedIn)
+                map(user => !!user)
             );
 
-        this.isLoggedOut$ = this.store
+        this.isLoggedOut$ = this.authService.user$
             .pipe(
-                select(isLoggedOut)
+                map(user => !user)
             );
 
     }
 
     logout() {
-
-        this.store.dispatch(logout());
-
+        this.authService.logout();
     }
 
 }

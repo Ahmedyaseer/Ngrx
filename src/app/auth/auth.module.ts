@@ -6,13 +6,8 @@ import { MatInputModule } from "@angular/material/input";
 import {RouterModule} from "@angular/router";
 import {ReactiveFormsModule} from "@angular/forms";
 import {MatButtonModule} from "@angular/material/button";
-import { StoreModule } from '@ngrx/store';
 import {AuthService} from "./auth.service";
-import * as fromAuth from './reducers';
-import {authReducer} from './reducers';
 import {AuthGuard} from './auth.guard';
-import {EffectsModule} from '@ngrx/effects';
-import {AuthEffects} from './auth.effects';
 
 @NgModule({
     imports: [
@@ -21,9 +16,7 @@ import {AuthEffects} from './auth.effects';
         MatCardModule,
         MatInputModule,
         MatButtonModule,
-        RouterModule.forChild([{path: '', component: LoginComponent}]),
-        StoreModule.forFeature('auth', authReducer),
-        EffectsModule.forFeature([AuthEffects])
+        RouterModule.forChild([{path: '', component: LoginComponent}])
     ],
     declarations: [LoginComponent],
     exports: [LoginComponent]

@@ -5,7 +5,7 @@ import {defaultDialogConfig} from '../shared/default-dialog-config';
 import {EditCourseDialogComponent} from '../edit-course-dialog/edit-course-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 import {map} from 'rxjs/operators';
-import {CourseEntityService} from '../services/course-entity.service';
+import {CoursesService} from '../services/courses.service';
 
 
 @Component({
@@ -25,7 +25,7 @@ export class HomeComponent implements OnInit {
 
     constructor(
       private dialog: MatDialog,
-      private coursesService: CourseEntityService) {
+      private coursesService: CoursesService) {
 
     }
 
@@ -35,17 +35,17 @@ export class HomeComponent implements OnInit {
 
   reload() {
 
-    this.beginnerCourses$ = this.coursesService.entities$
+    this.beginnerCourses$ = this.coursesService.courses$
       .pipe(
         map(courses => courses.filter(course => course.category == 'BEGINNER'))
       );
 
-    this.advancedCourses$ = this.coursesService.entities$
+    this.advancedCourses$ = this.coursesService.courses$
       .pipe(
         map(courses => courses.filter(course => course.category == 'ADVANCED'))
       );
 
-    this.promoTotal$ = this.coursesService.entities$
+    this.promoTotal$ = this.coursesService.courses$
         .pipe(
             map(courses => courses.filter(course => course.promo).length)
         );

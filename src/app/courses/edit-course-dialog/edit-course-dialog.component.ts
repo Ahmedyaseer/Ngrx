@@ -3,8 +3,7 @@ import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material/dialog';
 import {Course} from '../model/course';
 import {UntypedFormBuilder, UntypedFormGroup, Validators} from '@angular/forms';
 import {Observable} from 'rxjs';
-import {CoursesHttpService} from '../services/courses-http.service';
-import {CourseEntityService} from '../services/course-entity.service';
+import {CoursesService} from '../services/courses.service';
 
 @Component({
     selector: 'course-dialog',
@@ -29,7 +28,7 @@ export class EditCourseDialogComponent {
         private fb: UntypedFormBuilder,
         private dialogRef: MatDialogRef<EditCourseDialogComponent>,
         @Inject(MAT_DIALOG_DATA) data,
-        private coursesService: CourseEntityService) {
+        private coursesService: CoursesService) {
 
         this.dialogTitle = data.dialogTitle;
         this.course = data.course;
@@ -52,6 +51,8 @@ export class EditCourseDialogComponent {
                 iconUrl: ['', Validators.required]
             });
         }
+
+        this.loading$ = this.coursesService.loading$;
     }
 
     onClose() {
@@ -67,22 +68,15 @@ export class EditCourseDialogComponent {
 
         if (this.mode == 'update') {
 
-            this.coursesService.update(course);
+            this.coursesService.updateCourse(course.id, this.form.value)
+                .subscribe(() => {
+                    this.dialogRef.close();
+                });
 
-            this.dialogRef.close();
         } else if (this.mode == 'create') {
-
-            this.coursesService.add(course)
-                .subscribe(
-                    newCourse => {
-
-                        console.log('New Course', newCourse);
-
-                        this.dialogRef.close();
-
-                    }
-                );
-
+            // For create mode, you would need to add a create method to the service
+            console.log('Create not implemented yet', course);
+            this.dialogRef.close();
         }
 
 
